@@ -1,0 +1,21 @@
+# Core orchestration
+langchain>=1.0
+langchain-google-genai>=2.0
+langchain-community>=0.3
+langgraph>=1.0
+
+# Web search (current package; replaces deprecated community TavilySearchResults)
+langchain-tavily>=0.1
+tavily-python>=0.5
+
+# Gmail
+google-auth>=2.0
+google-auth-oauthlib>=1.2
+google-api-python-client>=2.0
+
+# Listing scraping
+beautifulsoup4>=4.12
+requests>=2.31
+
+# Config
+python-dotenv>=1.0
