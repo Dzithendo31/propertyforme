@@ -3,6 +3,7 @@
 Usage:
     python main.py          # start the polling loop
     python main.py --test   # run the sample property end-to-end, no Gmail
+    python main.py --check  # verify Gemini / Tavily / Discord / Gmail wiring
 """
 import sys
 import time
@@ -113,6 +114,11 @@ def run_test() -> None:
 
 
 def main() -> None:
+    if "--check" in sys.argv:
+        from preflight import run_check
+
+        sys.exit(0 if run_check() else 1)
+
     config.validate()
     if "--test" in sys.argv:
         run_test()

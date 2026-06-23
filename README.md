@@ -1,9 +1,15 @@
-# SA Property Research Email Agent
+# SA Property Research Agent
 
-Monitors a Gmail inbox, detects incoming property-listing emails, researches each
-property as a South African buy-to-let investment (cold, numbers-first,
-evidence-led), and posts a structured report to **Discord** — also saved to
-`reports/` (and optionally emailed).
+Watches a Gmail inbox for incoming property-listing emails (e.g. Property24
+alerts), researches each property as a South African buy-to-let investment
+(cold, numbers-first, evidence-led), and posts a structured report to
+**Discord** — also saved to `reports/` (and optionally emailed).
+
+> Gmail is the **input trigger**; Discord is the **output channel**.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## How it works
 
@@ -49,9 +55,13 @@ Gmail inbox ──poll──▶ keyword filter ──▶ extractor (Gemini) ─�
 ## Run
 
 ```bash
-python main.py          # start the polling loop
+python main.py --check  # verify Gemini / Tavily / Discord / Gmail wiring
 python main.py --test   # run the bundled sample property end-to-end (no Gmail)
+python main.py          # start the polling loop
 ```
+
+Run `--check` first — it confirms each external service is reachable (and
+flags Gmail if `credentials.json` is not yet set up) without sending anything.
 
 `--test` is the fastest way to verify your `GOOGLE_API_KEY` and `TAVILY_API_KEY`
 work and that reports generate correctly.
